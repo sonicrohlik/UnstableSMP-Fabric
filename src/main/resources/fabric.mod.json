@@ -1,0 +1,16 @@
+{
+  "schemaVersion": 1,
+  "id": "unstablesmp",
+  "version": "${version}",
+  "name": "Unstable SMP (Fabric)",
+  "description": "Clean-room Fabric reimplementation of documented Unstable SMP systems.",
+  "authors": ["sonicrohlik"],
+  "environment": "*",
+  "entrypoints": { "main": ["com.eyesout.unstablesmp.UnstableSMP"] },
+  "depends": {
+    "fabricloader": ">=0.18.4",
+    "minecraft": "1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}

@@ -1,0 +1,28 @@
+name: Build Fabric Mod
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '9.2.1'
+      - name: Restore compressed Java source
+        run: gzip -dc src/main/java/com/eyesout/unstablesmp/UnstableSMP.java.gz > src/main/java/com/eyesout/unstablesmp/UnstableSMP.java
+      - name: Build
+        run: gradle --no-daemon clean build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unstablesmp-fabric-1.21.11
+          path: build/libs/unstablesmp-fabric-0.2.0.jar
+          if-no-files-found: error
